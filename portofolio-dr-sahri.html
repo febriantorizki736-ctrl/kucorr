@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dr. Sahri — Portofolio</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --emerald: #065f46;
+      --gold: #b45309;
+      --cream: #fdf6ec;
+      --dark: #1a1a1a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Geometric background pattern */
+    .bg-pattern {
+      background-color: var(--emerald);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 50%),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 50%);
+      background-size: 30px 30px;
+    }
+
+    /* Hero section animated gradient */
+    .hero-gradient {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 40%, #047857 70%, #b45309 100%);
+      background-size: 300% 300%;
+      animation: gradientShift 8s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Gold ornament line */
+    .gold-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #b45309, #fbbf24, #b45309);
+      border-radius: 9999px;
+    }
+
+    /* Avatar ring */
+    .avatar-ring {
+      background: linear-gradient(135deg, #fbbf24, #b45309, #065f46);
+      padding: 4px;
+      border-radius: 9999px;
+      display: inline-block;
+    }
+
+    /* Card hover effect */
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(6, 95, 70, 0.15);
+    }
+
+    /* Slide-in animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Section divider */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #b45309, transparent);
+    }
+
+    /* Islamic pattern corner */
+    .corner-ornament {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      opacity: 0.15;
+    }
+    .corner-ornament svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Tag pill */
+    .tag-pill {
+      background: rgba(6,95,70,0.08);
+      border: 1px solid rgba(6,95,70,0.2);
+      color: #065f46;
+      padding: 4px 14px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Navbar */
+    nav a {
+      position: relative;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      color: white;
+      text-decoration: none;
+      padding-bottom: 2px;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: #fbbf24;
+      transition: width 0.3s ease;
+    }
+    nav a:hover::after { width: 100%; }
+    nav a:hover { color: #fbbf24; }
+
+    /* Scroll progress bar */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #065f46, #fbbf24);
+      z-index: 9999;
+      transition: width 0.1s linear;
+      width: 0%;
+    }
+
+    /* Quote block */
+    .ayat-block {
+      border-left: 4px solid #b45309;
+      background: rgba(180,83,9,0.06);
+      border-radius: 0 12px 12px 0;
+    }
+
+    /* Stats number */
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #065f46;
+      line-height: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #022c22, #064e3b);
+    }
+
+    @media (max-width: 768px) {
+      .hero-text { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Scroll Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-pattern shadow-lg">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center">
+        <span style="font-family:'Playfair Display',serif; font-weight:900; color:#fff; font-size:1rem;">S</span>
+      </div>
+      <span class="text-white font-medium text-sm tracking-widest uppercase">Dr. Sahri</span>
+    </div>
+    <nav class="hidden md:flex gap-8">
+      <a href="#about">Tentang</a>
+      <a href="#mata-kuliah">Mata Kuliah</a>
+      <a href="#visi">Visi</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <!-- Mobile menu button -->
+    <button id="menu-btn" class="md:hidden text-white focus:outline-none">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-emerald-900 px-6 py-4 flex flex-col gap-4">
+    <a href="#about" class="text-white text-sm">Tentang</a>
+    <a href="#mata-kuliah" class="text-white text-sm">Mata Kuliah</a>
+    <a href="#visi" class="text-white text-sm">Visi</a>
+    <a href="#kontak" class="text-white text-sm">Kontak</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero-gradient min-h-screen flex items-center justify-center pt-20 pb-16 px-6 relative overflow-hidden">
+
+  <!-- Decorative circles -->
+  <div class="absolute top-20 right-10 w-64 h-64 rounded-full border border-white opacity-5"></div>
+  <div class="absolute top-32 right-20 w-40 h-40 rounded-full border border-white opacity-5"></div>
+  <div class="absolute bottom-20 left-10 w-48 h-48 rounded-full border border-amber-400 opacity-10"></div>
+
+  <!-- Star/geometric ornament top-right -->
+  <div class="corner-ornament top-16 right-16" style="top:80px;right:60px;position:absolute;">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="50,5 61,35 95,35 68,57 79,91 50,70 21,91 32,57 5,35 39,35" fill="#fbbf24"/>
+    </svg>
+  </div>
+
+  <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-16">
+    <!-- Avatar -->
+    <div class="flex-shrink-0 fade-up">
+      <div class="avatar-ring">
+        <div class="w-52 h-52 rounded-full bg-emerald-800 flex items-center justify-center overflow-hidden">
+          <div class="text-center">
+            <div style="font-family:'Playfair Display',serif; font-size:5rem; font-weight:900; color:#fbbf24; line-height:1;">S</div>
+            <div class="text-amber-200 text-xs tracking-widest uppercase mt-1">Dr. Sahri</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero text -->
+    <div class="text-center md:text-left fade-up" style="transition-delay:0.2s">
+      <div class="text-amber-300 text-sm tracking-[0.3em] uppercase mb-4 font-medium">Dosen Universitas</div>
+
+      <h1 class="text-white font-black leading-tight mb-2" style="font-family:'Playfair Display',serif; font-size:3.5rem;">
+        Dr. Sahri
+      </h1>
+
+      <div class="gold-line mb-6 mx-auto md:mx-0"></div>
+
+      <p class="text-emerald-100 text-lg mb-2 font-light">
+        Dosen Program Studi <span class="text-amber-300 font-medium">Teknik Informatika</span>
+      </p>
+      <p class="text-emerald-200 text-base mb-8 font-light">
+        Pengampu Mata Kuliah Pendidikan Agama Islam
+      </p>
+
+      <div class="flex flex-wrap gap-3 justify-center md:justify-start">
+        <span class="bg-amber-500 bg-opacity-20 border border-amber-400 border-opacity-40 text-amber-200 text-sm px-5 py-2 rounded-full tracking-wide">📚 Akademisi</span>
+        <span class="bg-emerald-600 bg-opacity-30 border border-emerald-300 border-opacity-30 text-emerald-100 text-sm px-5 py-2 rounded-full tracking-wide">💡 Pendidik</span>
+        <span class="bg-white bg-opacity-10 border border-white border-opacity-20 text-white text-sm px-5 py-2 rounded-full tracking-wide">☪️ Nilai Islami</span>
+      </div>
+
+      <div class="mt-10">
+        <a href="#about" class="inline-block bg-amber-500 hover:bg-amber-400 text-white font-semibold px-8 py-3 rounded-full transition-all duration-300 shadow-lg hover:shadow-amber-500/30 hover:scale-105 text-sm tracking-wide">
+          Kenali Saya →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+    <span class="text-white text-xs tracking-widest uppercase">Scroll</span>
+    <div class="w-px h-10 bg-gradient-to-b from-white to-transparent animate-pulse"></div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="bg-white py-12 px-6 shadow-md">
+  <div class="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div class="fade-up">
+      <div class="stat-number">S3</div>
+      <div class="text-gray-500 text-sm mt-1">Gelar Doktor</div>
+    </div>
+    <div class="fade-up" style="transition-delay:0.1s">
+      <div class="stat-number">1</div>
+      <div class="text-gray-500 text-sm mt-1">Program Studi</div>
+    </div>
+    <div class="fade-up" style="transition-delay:0.2s">
+      <div class="stat-number">PAI</div>
+      <div class="text-gray-500 text-sm mt-1">Mata Kuliah Utama</div>
+    </div>
+    <div class="fade-up" style="transition-delay:0.3s">
+      <div class="stat-number">∞</div>
+      <div class="text-gray-500 text-sm mt-1">Semangat Mengajar</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="py-24 px-6">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="ornament-divider mb-4 fade-up">
+      <span class="text-amber-600 text-sm tracking-[0.3em] uppercase font-medium">Tentang Saya</span>
+    </div>
+    <h2 class="text-4xl text-center mb-16 fade-up" style="color:#065f46;">
+      Profil <span style="color:#b45309;">Akademik</span>
+    </h2>
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <!-- Left: Bio -->
+      <div class="fade-up">
+        <div class="bg-white rounded-2xl p-8 shadow-lg border border-emerald-50 card-hover relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-50 rounded-bl-full opacity-60"></div>
+          <h3 class="text-xl mb-4" style="color:#065f46;">Biografi Singkat</h3>
+          <div class="gold-line mb-6"></div>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            Dr. Sahri adalah seorang akademisi berpengalaman yang mengabdikan diri di bidang pendidikan tinggi, khususnya di lingkungan Program Studi <strong>Teknik Informatika</strong>.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            Dengan latar belakang keilmuan yang kuat, beliau membawa perspektif integrasi antara ilmu teknologi informasi dan nilai-nilai keislaman dalam setiap proses pembelajaran.
+          </p>
+          <p class="text-gray-600 leading-relaxed">
+            Beliau dikenal sebagai pendidik yang inspiratif, mampu menghubungkan relevansi ilmu agama dengan kehidupan akademik mahasiswa di era digital.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Detail cards -->
+      <div class="flex flex-col gap-5 fade-up" style="transition-delay:0.2s">
+        <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 border-emerald-600 card-hover">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-emerald-50 flex items-center justify-center text-2xl">🎓</div>
+            <div>
+              <div class="text-xs text-gray-400 uppercase tracking-wider mb-1">Gelar</div>
+              <div class="font-semibold text-gray-800">Doktor (Dr.)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 border-amber-500 card-hover">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center text-2xl">💻</div>
+            <div>
+              <div class="text-xs text-gray-400 uppercase tracking-wider mb-1">Program Studi</div>
+              <div class="font-semibold text-gray-800">Teknik Informatika</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 border-emerald-400 card-hover">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-emerald-50 flex items-center justify-center text-2xl">☪️</div>
+            <div>
+              <div class="text-xs text-gray-400 uppercase tracking-wider mb-1">Mata Kuliah</div>
+              <div class="font-semibold text-gray-800">Pendidikan Agama Islam</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 border-amber-400 card-hover">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center text-2xl">📖</div>
+            <div>
+              <div class="text-xs text-gray-400 uppercase tracking-wider mb-1">Peran</div>
+              <div class="font-semibold text-gray-800">Dosen & Pendidik</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MATA KULIAH ============ -->
+<section id="mata-kuliah" class="py-24 px-6 bg-gradient-to-br from-emerald-950 to-emerald-800 relative overflow-hidden">
+
+  <div class="absolute inset-0 opacity-5" style="background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.5) 0px, rgba(255,255,255,0.5) 1px, transparent 1px, transparent 60px), repeating-linear-gradient(90deg, rgba(255,255,255,0.5) 0px, rgba(255,255,255,0.5) 1px, transparent 1px, transparent 60px);"></div>
+
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="ornament-divider mb-4 fade-up">
+      <span class="text-amber-400 text-sm tracking-[0.3em] uppercase font-medium">Pengajaran</span>
+    </div>
+    <h2 class="text-4xl text-center mb-4 text-white fade-up" style="font-family:'Playfair Display',serif;">
+      Mata Kuliah <span style="color:#fbbf24;">Diampu</span>
+    </h2>
+    <p class="text-emerald-200 text-center mb-16 max-w-2xl mx-auto fade-up">
+      Mengintegrasikan nilai-nilai Islam dalam konteks pendidikan Teknik Informatika untuk membentuk insan yang berilmu dan berakhlak.
+    </p>
+
+    <!-- Main course card -->
+    <div class="bg-white bg-opacity-10 backdrop-blur-sm border border-white border-opacity-20 rounded-3xl p-10 mb-8 fade-up card-hover">
+      <div class="flex flex-col md:flex-row items-start md:items-center gap-8">
+        <div class="w-20 h-20 rounded-2xl bg-amber-500 flex items-center justify-center text-4xl flex-shrink-0 shadow-lg">
+          ☪️
+        </div>
+        <div class="flex-1">
+          <div class="text-amber-300 text-xs uppercase tracking-widest mb-2 font-medium">Mata Kuliah Wajib</div>
+          <h3 class="text-white text-3xl mb-3" style="font-family:'Playfair Display',serif;">Pendidikan Agama Islam</h3>
+          <div class="gold-line mb-4"></div>
+          <p class="text-emerald-100 leading-relaxed mb-5">
+            Mata kuliah yang mengkaji dasar-dasar keimanan, ibadah, akhlak, dan muamalah dalam Islam, dengan pendekatan kontekstual yang relevan bagi mahasiswa Teknik Informatika di era digital modern.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag-pill" style="background:rgba(251,191,36,0.15); border-color:rgba(251,191,36,0.4); color:#fbbf24;">Akidah</span>
+            <span class="tag-pill" style="background:rgba(251,191,36,0.15); border-color:rgba(251,191,36,0.4); color:#fbbf24;">Ibadah</span>
+            <span class="tag-pill" style="background:rgba(251,191,36,0.15); border-color:rgba(251,191,36,0.4); color:#fbbf24;">Akhlak</span>
+            <span class="tag-pill" style="background:rgba(251,191,36,0.15); border-color:rgba(251,191,36,0.4); color:#fbbf24;">Muamalah</span>
+            <span class="tag-pill" style="background:rgba(251,191,36,0.15); border-color:rgba(251,191,36,0.4); color:#fbbf24;">Islam & Teknologi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-topic cards -->
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="bg-white bg-opacity-10 border border-white border-opacity-10 rounded-2xl p-6 fade-up card-hover" style="transition-delay:0.1s">
+        <div class="text-3xl mb-4">📿</div>
+        <h4 class="text-white font-semibold mb-2">Tauhid & Akidah</h4>
+        <p class="text-emerald-200 text-sm leading-relaxed">Membangun fondasi keimanan yang kokoh sebagai landasan hidup seorang Muslim.</p>
+      </div>
+      <div class="bg-white bg-opacity-10 border border-white border-opacity-10 rounded-2xl p-6 fade-up card-hover" style="transition-delay:0.2s">
+        <div class="text-3xl mb-4">🕌</div>
+        <h4 class="text-white font-semibold mb-2">Fiqih & Ibadah</h4>
+        <p class="text-emerald-200 text-sm leading-relaxed">Pemahaman mendalam tentang tata cara ibadah dan hukum-hukum Islam dalam kehidupan sehari-hari.</p>
+      </div>
+      <div class="bg-white bg-opacity-10 border border-white border-opacity-10 rounded-2xl p-6 fade-up card-hover" style="transition-delay:0.3s">
+        <div class="text-3xl mb-4">🌐</div>
+        <h4 class="text-white font-semibold mb-2">Islam & Teknologi</h4>
+        <p class="text-emerald-200 text-sm leading-relaxed">Kajian integrasi nilai Islam dalam pemanfaatan teknologi informasi secara etis dan bertanggung jawab.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AYAT INSPIRASI ============ -->
+<section class="py-20 px-6 bg-amber-50">
+  <div class="max-w-3xl mx-auto text-center fade-up">
+    <div class="text-5xl mb-6">✨</div>
+    <div class="ayat-block p-8 rounded-2xl text-left mb-6 shadow-sm">
+      <p class="text-2xl text-emerald-800 mb-3 leading-relaxed" style="font-family:'Playfair Display',serif; font-style:italic;">
+        "Bacalah dengan (menyebut) nama Tuhanmu yang menciptakan."
+      </p>
+      <p class="text-amber-700 text-sm font-medium tracking-wide">— QS. Al-'Alaq: 1</p>
+    </div>
+    <p class="text-gray-600 text-base leading-relaxed">
+      Ayat ini menjadi landasan filosofis pengajaran Dr. Sahri — bahwa setiap ilmu pengetahuan, termasuk teknologi informasi, harus dilandasi dengan kesadaran ber-Tuhan dan niat yang lurus.
+    </p>
+  </div>
+</section>
+
+<!-- ============ VISI & PENDEKATAN ============ -->
+<section id="visi" class="py-24 px-6 bg-white">
+  <div class="max-w-5xl mx-auto">
+    <div class="ornament-divider mb-4 fade-up">
+      <span class="text-amber-600 text-sm tracking-[0.3em] uppercase font-medium">Filosofi Mengajar</span>
+    </div>
+    <h2 class="text-4xl text-center mb-16 fade-up" style="color:#065f46; font-family:'Playfair Display',serif;">
+      Visi & <span style="color:#b45309;">Pendekatan</span>
+    </h2>
+
+    <div class="grid md:grid-cols-2 gap-10">
+      <div class="fade-up">
+        <div class="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-3xl p-8 h-full card-hover">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-600 flex items-center justify-center text-white text-2xl mb-6 shadow-md">🎯</div>
+          <h3 class="text-xl mb-4" style="color:#065f46; font-family:'Playfair Display',serif;">Visi Pengajaran</h3>
+          <p class="text-gray-600 leading-relaxed">
+            Membentuk mahasiswa Teknik Informatika yang tidak hanya unggul secara intelektual dan teknis, tetapi juga memiliki karakter Islami yang kuat — menjadi insan kamil yang mampu memberikan kontribusi positif bagi masyarakat dan bangsa.
+          </p>
+        </div>
+      </div>
+
+      <div class="fade-up" style="transition-delay:0.15s">
+        <div class="bg-gradient-to-br from-amber-50 to-orange-100 rounded-3xl p-8 h-full card-hover">
+          <div class="w-14 h-14 rounded-2xl bg-amber-600 flex items-center justify-center text-white text-2xl mb-6 shadow-md">💬</div>
+          <h3 class="text-xl mb-4" style="color:#b45309; font-family:'Playfair Display',serif;">Metode Pembelajaran</h3>
+          <p class="text-gray-600 leading-relaxed">
+            Menggunakan pendekatan dialogis dan kontekstual, Dr. Sahri mendorong mahasiswa untuk berpikir kritis, mengaitkan nilai-nilai Islam dengan realita kehidupan kampus, teknologi, dan tantangan era digital.
+          </p>
+        </div>
+      </div>
+
+      <div class="fade-up" style="transition-delay:0.25s">
+        <div class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-3xl p-8 h-full card-hover">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-600 flex items-center justify-center text-white text-2xl mb-6 shadow-md">🤝</div>
+          <h3 class="text-xl mb-4 text-indigo-800" style="font-family:'Playfair Display',serif;">Hubungan Dosen-Mahasiswa</h3>
+          <p class="text-gray-600 leading-relaxed">
+            Membangun suasana kelas yang hangat, inklusif, dan saling menghormati. Setiap mahasiswa dipandang sebagai individu dengan potensi unik yang perlu dikembangkan.
+          </p>
+        </div>
+      </div>
+
+      <div class="fade-up" style="transition-delay:0.35s">
+        <div class="bg-gradient-to-br from-rose-50 to-pink-100 rounded-3xl p-8 h-full card-hover">
+          <div class="w-14 h-14 rounded-2xl bg-rose-600 flex items-center justify-center text-white text-2xl mb-6 shadow-md">🌱</div>
+          <h3 class="text-xl mb-4 text-rose-800" style="font-family:'Playfair Display',serif;">Pengembangan Karakter</h3>
+          <p class="text-gray-600 leading-relaxed">
+            Menanamkan nilai kejujuran, tanggung jawab, dan integritas akademik. Mahasiswa dibimbing untuk menjadi profesional IT yang berakhlak mulia dan amanah dalam menjalankan tugasnya.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAK ============ -->
+<section id="kontak" class="py-24 px-6" style="background:var(--cream);">
+  <div class="max-w-4xl mx-auto">
+    <div class="ornament-divider mb-4 fade-up">
+      <span class="text-amber-600 text-sm tracking-[0.3em] uppercase font-medium">Hubungi</span>
+    </div>
+    <h2 class="text-4xl text-center mb-4 fade-up" style="color:#065f46; font-family:'Playfair Display',serif;">
+      Kontak & <span style="color:#b45309;">Informasi</span>
+    </h2>
+    <p class="text-gray-500 text-center mb-16 fade-up">Jangan ragu untuk menghubungi atau berkonsultasi.</p>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+      <div class="bg-white rounded-2xl p-7 text-center shadow-md card-hover fade-up">
+        <div class="text-4xl mb-4">🏫</div>
+        <div class="text-xs text-gray-400 uppercase tracking-widest mb-2">Institusi</div>
+        <div class="font-semibold text-gray-800 text-sm">Program Studi Teknik Informatika</div>
+      </div>
+      <div class="bg-white rounded-2xl p-7 text-center shadow-md card-hover fade-up" style="transition-delay:0.1s">
+        <div class="text-4xl mb-4">📧</div>
+        <div class="text-xs text-gray-400 uppercase tracking-widest mb-2">Email</div>
+        <div class="font-semibold text-gray-800 text-sm">dr.sahri@kampus.ac.id</div>
+      </div>
+      <div class="bg-white rounded-2xl p-7 text-center shadow-md card-hover fade-up" style="transition-delay:0.2s">
+        <div class="text-4xl mb-4">📍</div>
+        <div class="text-xs text-gray-400 uppercase tracking-wider mb-2">Lokasi</div>
+        <div class="font-semibold text-gray-800 text-sm">Indonesia</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center fade-up">
+      <div class="bg-gradient-to-r from-emerald-700 to-emerald-900 rounded-3xl p-10 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-40 h-40 rounded-full bg-white opacity-5 -translate-y-1/2 translate-x-1/2"></div>
+        <div class="text-3xl mb-3">🤲</div>
+        <h3 class="text-2xl mb-3" style="font-family:'Playfair Display',serif;">Terbuka untuk Diskusi</h3>
+        <p class="text-emerald-200 mb-6 max-w-md mx-auto text-sm leading-relaxed">
+          Dr. Sahri terbuka untuk diskusi akademik, konsultasi keilmuan, maupun kolaborasi dalam bidang pendidikan Islam dan teknologi.
+        </p>
+        <a href="mailto:dr.sahri@kampus.ac.id" class="inline-block bg-amber-500 hover:bg-amber-400 text-white font-semibold px-8 py-3 rounded-full transition-all duration-300 hover:scale-105 shadow-lg text-sm">
+          ✉️ Kirim Pesan
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="py-10 px-6 text-center">
+  <div class="max-w-4xl mx-auto">
+    <div style="font-family:'Playfair Display',serif; font-size:1.5rem; color:#fbbf24; margin-bottom:8px;">Dr. Sahri</div>
+    <p class="text-emerald-300 text-sm mb-4">Dosen Teknik Informatika · Pendidikan Agama Islam</p>
+    <div class="gold-line mx-auto mb-6"></div>
+    <p class="text-emerald-500 text-xs">
+      © 2024 Dr. Sahri. Dibuat dengan ❤️ untuk kemajuan pendidikan Islam di Indonesia.
+    </p>
+  </div>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+  // Mobile menu toggle
+  document.getElementById('menu-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+  });
+
+  // Scroll progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progress-bar').style.width = progress + '%';
+  });
+
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Trigger hero fade-up immediately
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.fade-up').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        el.classList.add('visible');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
